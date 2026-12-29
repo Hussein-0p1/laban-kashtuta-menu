@@ -28,26 +28,26 @@ drop policy if exists "Authenticated admins can read all products" on public.men
 create policy "Authenticated admins can read all products"
 on public.menu_products for select
 to authenticated
-using (true);
+using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
 drop policy if exists "Authenticated admins can insert products" on public.menu_products;
 create policy "Authenticated admins can insert products"
 on public.menu_products for insert
 to authenticated
-with check (true);
+with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
 drop policy if exists "Authenticated admins can update products" on public.menu_products;
 create policy "Authenticated admins can update products"
 on public.menu_products for update
 to authenticated
-using (true)
-with check (true);
+using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
 drop policy if exists "Authenticated admins can delete products" on public.menu_products;
 create policy "Authenticated admins can delete products"
 on public.menu_products for delete
 to authenticated
-using (true);
+using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
 insert into public.menu_products (id, name, category, description, price, is_available, sort_order)
 values
@@ -70,23 +70,23 @@ drop policy if exists "Public can view menu product images" on storage.objects;
 create policy "Public can view menu product images"
 on storage.objects for select
 to anon, authenticated
-using (bucket_id = 'menu-products');
+using (bucket_id = 'menu-products' and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
 drop policy if exists "Authenticated admins can upload menu product images" on storage.objects;
 create policy "Authenticated admins can upload menu product images"
 on storage.objects for insert
 to authenticated
-with check (bucket_id = 'menu-products');
+with check (bucket_id = 'menu-products' and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
 drop policy if exists "Authenticated admins can update menu product images" on storage.objects;
 create policy "Authenticated admins can update menu product images"
 on storage.objects for update
 to authenticated
-using (bucket_id = 'menu-products')
-with check (bucket_id = 'menu-products');
+using (bucket_id = 'menu-products' and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+with check (bucket_id = 'menu-products' and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
 drop policy if exists "Authenticated admins can delete menu product images" on storage.objects;
 create policy "Authenticated admins can delete menu product images"
 on storage.objects for delete
 to authenticated
-using (bucket_id = 'menu-products');
+using (bucket_id = 'menu-products' and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');

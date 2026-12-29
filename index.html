@@ -33,7 +33,7 @@ const items=[
 const WHATSAPP_NUMBER='9647816957009';
 let cat='الكل',cart={};
 const CART_KEY='laban-kashtuta-cart-v1';
-function normalizeText(value){return String(value||'').toLowerCase().normalize('NFD').replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim()}
+function normalizeText(value){return String(value||'').toLowerCase().normalize('NFD').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim()}
 const fmt=n=>n.toLocaleString('ar-IQ')+' د.ع';
 function loadCart(){try{const saved=JSON.parse(localStorage.getItem(CART_KEY)||'{}');if(saved&&typeof saved==='object')cart=saved}catch(e){cart={}}}
 function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(cart))}catch(e){}}

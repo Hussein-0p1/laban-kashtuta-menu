@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17178f"><title>إدارة المنيو | لبن وقشطوطة</title>
+<style>
+:root{font-family:system-ui,Tahoma,Arial;color:#17175f;background:#f4f6ff}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}.top{background:#17178f;color:white;padding:18px max(16px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}.top h1{font-size:21px;margin:0}.top a{color:white}.wrap{max-width:1050px;margin:24px auto;padding:0 14px}.panel{background:#fff;border:1px solid #dce1ff;border-radius:20px;padding:20px;box-shadow:0 8px 25px #17178f0c;margin-bottom:18px}.muted{color:#686b9a;line-height:1.7}.field{display:block;margin:12px 0 5px;font-weight:800}.control{width:100%;padding:12px;border:1px solid #c7cdf0;border-radius:12px;background:white;color:#17175f}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800;background:#17178f;color:white}.btn.secondary{background:#e8eaff;color:#17178f}.btn.danger{background:#fff0f0;color:#b42318}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.item{border:1px solid #e1e4f5;border-radius:16px;overflow:hidden;background:white}.item img{width:100%;height:145px;object-fit:cover;background:#eef0fa}.item .info{padding:12px}.item h3{margin:0 0 6px}.pill{display:inline-block;background:#edf0ff;color:#17178f;padding:4px 9px;border-radius:30px;font-size:12px;font-weight:800}.pill.off{background:#fff0f0;color:#b42318}.status{padding:10px 12px;border-radius:12px;background:#f0f3ff;margin:12px 0;line-height:1.6}.status.error{background:#fff0f0;color:#9f1d16}.status.ok{background:#edfff4;color:#146c36}.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.toolbar h2,.panel h2{margin:0}.preview{width:100%;max-height:190px;object-fit:contain;border-radius:12px;background:#f4f5fa;margin-top:8px}@media(max-width:600px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.top{padding:15px}.panel{padding:15px}.wrap{margin:14px auto}}
+</style>
+</head>
+<body>
+<header class="top"><h1>لوحة إدارة لبن وقشطوطة</h1><a href="./">عرض المنيو</a></header>
+<main class="wrap">
+<section id="setup" class="panel hidden"><h2>إعداد الاتصال</h2><p class="muted">لم يتم إعداد اتصال قاعدة البيانات بعد. أضف رابط مشروع Supabase ومفتاح anon public في ملف <b>supabase-config.js</b>، ثم أعد تحميل الصفحة.</p></section>
+<section id="login" class="panel hidden"><h2>تسجيل دخول الإدارة</h2><p class="muted">هذه الصفحة مخصصة لصاحب المطعم أو مدير المنيو.</p><label class="field" for="email">البريد الإلكتروني</label><input class="control" id="email" type="email" autocomplete="username"><label class="field" for="password">كلمة المرور</label><input class="control" id="password" type="password" autocomplete="current-password"><div class="actions"><button class="btn" id="loginBtn">تسجيل الدخول</button></div><div id="loginStatus" class="status" aria-live="polite"></div></section>
+<section id="app" class="hidden">
+<div class="panel toolbar"><div><h2>الأصناف</h2><p class="muted">أضف الأصناف وعدّل الأسعار والصور والتوفر. التغييرات تظهر للزبائن بعد الحفظ.</p></div><div class="actions"><button class="btn" id="newBtn">+ إضافة صنف</button><button class="btn secondary" id="logoutBtn">تسجيل الخروج</button></div></div>
+<div id="status" class="status" aria-live="polite"></div>
+<section id="editor" class="panel hidden"><h2 id="formTitle">إضافة صنف جديد</h2><form id="productForm">
+<input type="hidden" id="productId">
+<div class="formgrid">
+<div><label class="field" for="name">اسم الصنف *</label><input class="control" id="name" maxlength="100" required></div>
+<div><label class="field" for="category">الفئة *</label><input class="control" id="category" maxlength="50" list="categories" required><datalist id="categories"></datalist></div>
+<div><label class="field" for="price">السعر بالدينار *</label><input class="control" id="price" type="number" min="1" step="250" required></div>
+<div><label class="field" for="available">حالة الصنف</label><select class="control" id="available"><option value="true">متوفر</option><option value="false">غير متوفر</option></select></div>
+<div class="full"><label class="field" for="description">الوصف</label><textarea class="control" id="description" rows="3" maxlength="300"></textarea></div>
+<div class="full"><label class="field" for="photo">صورة الصنف (JPG / PNG / WEBP، حتى 5MB)</label><input class="control" id="photo" type="file" accept="image/jpeg,image/png,image/webp"><img id="preview" class="preview hidden" alt="معاينة الصورة"></div>
+</div>
+<div class="actions"><button class="btn" type="submit" id="saveBtn">حفظ الصنف</button><button class="btn secondary" type="button" id="cancelBtn">إلغاء</button></div>
+</form></section>
+<div id="products" class="grid"></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let db=null,products=[],currentImage=null;
+const configured=window.MENU_SUPABASE_URL&&window.MENU_SUPABASE_ANON_KEY&&!window.MENU_SUPABASE_URL.includes('YOUR-PROJECT')&&!window.MENU_SUPABASE_ANON_KEY.includes('YOUR_SUPABASE');
+function message(el,text,type=''){el.textContent=text;el.className='status '+type}
+function money(n){return Number(n).toLocaleString('ar-IQ')+' د.ع'}
+function safe(text){return String(text??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(el,on){$(el).classList.toggle('hidden',!on)}
+async function start(){if(!configured){show('setup',true);return}db=window.supabase.createClient(window.MENU_SUPABASE_URL,window.MENU_SUPABASE_ANON_KEY);const {data:{session}}=await db.auth.getSession();if(session){await openApp()}else show('login',true)}
+async function openApp(){show('login',false);show('app',true);await loadProducts()}
+async function loadProducts(){message($('status'),'جاري تحميل الأصناف...');const {data,error}=await db.from('menu_products').select('*').order('sort_order').order('name');if(error){message($('status'),'تعذر تحميل الأصناف: '+error.message,'error');return}products=data||[];renderProducts();message($('status'),'تم تحميل '+products.length+' صنف.','ok');$('categories').innerHTML=[...new Set(products.map(p=>p.category))].map(c=>'<option value="'+safe(c)+'">').join('')}
+function renderProducts(){$('products').innerHTML=products.map(p=>'<article class="item">'+(p.image_url?'<img src="'+safe(p.image_url)+'" alt="'+safe(p.name)+'">':'<div style="height:145px;display:grid;place-items:center;background:#f0f1fa">لا توجد صورة</div>')+'<div class="info"><h3>'+safe(p.name)+'</h3><p>'+safe(p.category)+' · '+money(p.price)+'</p><span class="pill '+(p.is_available?'':'off')+'">'+(p.is_available?'متوفر':'غير متوفر')+'</span><div class="actions"><button class="btn secondary" onclick="editProduct(\''+safe(p.id)+'\')">تعديل</button><button class="btn danger" onclick="deleteProduct(\''+safe(p.id)+'\')">حذف</button></div></div></article>').join('')}
+function resetForm(){ $('productForm').reset();$('productId').value='';currentImage=null;show('preview',false);$('formTitle').textContent='إضافة صنف جديد';$('saveBtn').textContent='حفظ الصنف';}
+function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;resetForm();$('productId').value=p.id;$('name').value=p.name;$('category').value=p.category;$('price').value=p.price;$('available').value=String(p.is_available);$('description').value=p.description||'';currentImage=p.image_url||null;if(currentImage){$('preview').src=currentImage;show('preview',true)}$('formTitle').textContent='تعديل الصنف';$('saveBtn').textContent='حفظ التعديلات';show('editor',true);$('editor').scrollIntoView({behavior:'smooth'})}
+async function deleteProduct(id){const p=products.find(x=>x.id===id);if(!p||!confirm('حذف "'+p.name+'" نهائياً؟'))return;const {error}=await db.from('menu_products').delete().eq('id',id);if(error){message($('status'),'تعذر الحذف: '+error.message,'error');return}await loadProducts()}
+$('newBtn').onclick=()=>{resetForm();show('editor',true);$('editor').scrollIntoView({behavior:'smooth'})};
+$('cancelBtn').onclick=()=>show('editor',false);
+$('photo').onchange=()=>{const f=$('photo').files[0];if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){alert('اختر صورة JPG أو PNG أو WEBP لا يتجاوز حجمها 5MB');$('photo').value='';return}const url=URL.createObjectURL(f);$('preview').src=url;show('preview',true)};
+$('productForm').onsubmit=async e=>{e.preventDefault();const id=$('productId').value||crypto.randomUUID();const file=$('photo').files[0];let imageUrl=currentImage;if(file){const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=id+'/'+Date.now()+'.'+ext;const {error:uploadError}=await db.storage.from('menu-products').upload(path,file,{upsert:true,contentType:file.type});if(uploadError){message($('status'),'فشل رفع الصورة: '+uploadError.message,'error');return}imageUrl=db.storage.from('menu-products').getPublicUrl(path).data.publicUrl}
+const old=products.find(p=>p.id===id);const row={id,name:$('name').value.trim(),category:$('category').value.trim(),price:Number($('price').value),description:$('description').value.trim(),is_available:$('available').value==='true',image_url:imageUrl,sort_order:old?.sort_order??products.length+1,updated_at:new Date().toISOString()};
+const {error}=await db.from('menu_products').upsert(row);if(error){message($('status'),'تعذر حفظ الصنف: '+error.message,'error');return}show('editor',false);resetForm();await loadProducts()};
+$('loginBtn').onclick=async()=>{message($('loginStatus'),'جاري تسجيل الدخول...');const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){message($('loginStatus'),'تعذر تسجيل الدخول: '+error.message,'error');return}await openApp()};
+$('logoutBtn').onclick=async()=>{await db.auth.signOut();show('app',false);show('login',true)};
+start();
+</script>
+</body></html>

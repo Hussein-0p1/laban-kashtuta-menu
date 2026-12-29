@@ -21,7 +21,7 @@
 <div class="formgrid">
 <div><label class="field" for="name">اسم الصنف *</label><input class="control" id="name" maxlength="100" required></div>
 <div><label class="field" for="category">الفئة *</label><input class="control" id="category" maxlength="50" list="categories" required><datalist id="categories"></datalist></div>
-<div><label class="field" for="price">السعر بالدينار *</label><input class="control" id="price" type="number" min="1" step="250" required></div>
+<div><label class="field" for="price">السعر بالدينار *</label><input class="control" id="price" type="number" min="0" step="250" inputmode="numeric" required></div>
 <div><label class="field" for="available">حالة الصنف</label><select class="control" id="available"><option value="true">متوفر</option><option value="false">غير متوفر</option></select></div>
 <div class="full"><label class="field" for="description">الوصف</label><textarea class="control" id="description" rows="3" maxlength="300"></textarea></div>
 <div class="full"><label class="field" for="photo">صورة الصنف (JPG / PNG / WEBP، حتى 5MB)</label><input class="control" id="photo" type="file" accept="image/jpeg,image/png,image/webp"><img id="preview" class="preview hidden" alt="معاينة الصورة"></div>
